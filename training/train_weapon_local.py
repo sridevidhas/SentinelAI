@@ -10,7 +10,7 @@ expect roughly 1.5-3 hours. It saves models\\best_new.pt and never touches your 
 """
 import glob, os, shutil, subprocess, sys
 
-ROBOFLOW_API_KEY = "gZ1vH0MbddZ8ua4KpZRu"
+ROBOFLOW_API_KEY = os.environ.get("ROBOFLOW_API_KEY", "")
 WORK = os.path.abspath("training_work")
 MAX_TRAIN_IMAGES = 2500                   # keeps CPU training time bounded
 # Pick datasets on https://universe.roboflow.com (search "weapon detection", open one,
