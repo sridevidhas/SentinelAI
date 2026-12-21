@@ -1,0 +1,44 @@
+{% extends "detection/base.html" %}
+{% block title %}Cameras · SentinelAI{% endblock %}
+{% block content %}
+<main class="container">
+  <h1>Cameras</h1>
+  <p class="sub">Each camera runs its own detection pipeline and keeps its own events.</p>
+  <section class="grid two">
+    <div class="card">
+      <h2>Your cameras</h2>
+      {% if cameras %}
+      <table>
+        <thead><tr><th>Name</th><th>Source</th><th></th></tr></thead>
+        <tbody>
+        {% for c in cameras %}
+          <tr>
+            <td>{{ c.name }}</td><td><code>{{ c.source }}</code></td>
+            <td style="text-align:right">
+              <a class="btn sm" href="{% url 'live_camera' c.pk %}">Watch</a>
+              <form method="post" action="{% url 'delete_camera' c.pk %}" style="display:inline"
+                    data-confirm="Delete this camera and all of its recorded events?">{% csrf_token %}
+                <button class="btn sm danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<p class="empty">No cameras yet.</p>{% endif %}
+    </div>
+    <div class="card">
+      <h2>Add camera</h2>
+      <form method="post" novalidate>{% csrf_token %}
+        <label for="{{ form.name.id_for_label }}">Name</label>{{ form.name }}{{ form.name.errors }}
+        <label for="{{ form.source.id_for_label }}">Source</label>{{ form.source }}{{ form.source.errors }}
+        <p class="help">{{ form.source.help_text }}</p>
+        <button class="btn" type="submit" style="margin-top:1rem">Add camera</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+{% load static %}<script src="{% static 'detection/js/confirm.js' %}"></script>
+{% endblock %}

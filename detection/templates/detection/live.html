@@ -1,0 +1,31 @@
+{% extends "detection/base.html" %}
+{% load static %}
+{% block title %}Live · SentinelAI{% endblock %}
+{% block content %}
+<main class="container" id="live"
+      data-feed="{% url 'video_feed' camera.pk %}"
+      data-status="{% url 'camera_status' camera.pk %}"
+      data-audio="{% static 'detection/audio/alert.mp3' %}">
+  <h1>Live monitoring</h1>
+  <p class="sub">{{ camera.name }} · <code>{{ camera.source }}</code></p>
+
+  <div class="cams">
+    {% for c in cameras %}<a class="{% if c.pk == camera.pk %}on{% endif %}" href="{% url 'live_camera' c.pk %}">{{ c.name }}</a>{% endfor %}
+  </div>
+
+  <div class="banner" id="banner" role="alert">⚠ <span id="bannerText">THREAT DETECTED</span></div>
+
+  <div class="monitor" id="monitor">
+    <div class="ph" id="placeholder">Click <b>Start</b> to begin monitoring.</div>
+    <img id="stream" alt="Live camera stream">
+  </div>
+
+  <div class="controls">
+    <button class="btn ok" id="startBtn" type="button">Start</button>
+    <button class="btn danger" id="stopBtn" type="button">Stop</button>
+    <button class="btn ghost" id="muteBtn" type="button">🔔 Sound on</button>
+    <span class="pill" id="status">idle</span>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'detection/js/live.js' %}"></script>{% endblock %}

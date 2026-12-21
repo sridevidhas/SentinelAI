@@ -1,0 +1,19 @@
+{% extends "detection/base.html" %}
+{% block title %}Sign in · SentinelAI{% endblock %}
+{% block content %}
+<main class="auth"><div class="card">
+  <div class="logo">🛡️ SentinelAI</div>
+  <p class="tagline">Real-time weapon and violence detection</p>
+  <h2 style="text-align:center">Sign in</h2>
+  {% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" novalidate>{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="alt">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+</div></main>
+{% endblock %}

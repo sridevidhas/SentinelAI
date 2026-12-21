@@ -1,0 +1,20 @@
+{% extends "detection/base.html" %}
+{% block title %}Create account · SentinelAI{% endblock %}
+{% block content %}
+<main class="auth"><div class="card">
+  <div class="logo">🛡️ SentinelAI</div>
+  <p class="tagline">Real-time weapon and violence detection</p>
+  <h2 style="text-align:center">Create account</h2>
+  <form method="post" novalidate>{% csrf_token %}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {{ field.errors }}
+    {% endfor %}
+    {{ form.non_field_errors }}
+    <p class="help">At least 8 characters; not too common, not all numbers, not similar to your username.</p>
+    <button class="btn" type="submit">Sign up</button>
+  </form>
+  <p class="alt">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+</div></main>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "detection/base.html" %}
+{% block title %}Dashboard · SentinelAI{% endblock %}
+{% block content %}
+<main class="container">
+  <h1>Dashboard</h1>
+  <p class="sub">Overview of detections across your cameras.</p>
+
+  <section class="grid stats">
+    <div class="card stat"><div class="n">{{ total_events }}</div><div class="l">Total events</div></div>
+    <div class="card stat weapon"><div class="n">{{ weapon_count }}</div><div class="l">Weapon detections</div></div>
+    <div class="card stat violence"><div class="n">{{ violence_count }}</div><div class="l">Violence detections</div></div>
+    <div class="card stat cam"><div class="n">{{ camera_count }}</div><div class="l">Cameras</div></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Events, last 7 days</h2>
+      <div class="bars" role="img" aria-label="Events per day for the last 7 days">
+        {% for s in series %}
+        <div class="bar"><b>{{ s.count }}</b><i style="height:{{ s.height }}%"></i><span>{{ s.label }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <h2>Latest events</h2>
+      {% if recent %}
+      <ul class="list">
+        {% for e in recent %}
+        <li><span><span class="badge {{ e.event_type }}">{{ e.get_event_type_display }}</span>
+          {% if e.camera %}· {{ e.camera.name }}{% endif %}</span><span>{{ e.time|date:"d M, H:i" }}</span></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="empty">No events yet.</p>{% endif %}
+      <p style="margin-top:1rem"><a href="{% url 'events' %}">View all events →</a></p>
+    </div>
+  </section>
+
+  <p style="margin-top:1.5rem"><a class="btn" href="{% url 'live' %}">▶ Open live monitoring</a></p>
+</main>
+{% endblock %}

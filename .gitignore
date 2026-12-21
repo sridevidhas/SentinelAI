@@ -1,0 +1,21 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+logs/
+staticfiles/
+
+# models and training output (too large / private)
+*.pt
+*.keras
+*.h5
+training_work/
+runs/
+backgrounds/
+test_out/
+
+sample_videos/*
+!sample_videos/.gitkeep

@@ -1,0 +1,10 @@
+# Web
+Django>=5.2,<5.3
+Pillow>=10.0
+
+# Video + AI (heavy; only needed to actually run detection)
+numpy>=1.26
+imageio-ffmpeg>=0.5     # bundled ffmpeg so clips are converted to browser-playable H.264
+opencv-python-headless>=4.9
+ultralytics>=8.2        # YOLO weapon detector (best.pt)
+tensorflow>=2.15        # CNN-LSTM violence detector (best_violence_model.keras)

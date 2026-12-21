@@ -1,0 +1,62 @@
+{% extends "detection/base.html" %}
+{% load static %}
+{% block title %}Events · SentinelAI{% endblock %}
+{% block content %}
+<main class="container">
+  <h1>Event history</h1>
+  <p class="sub">Recorded detections with screenshot and video evidence.</p>
+
+  <form class="filters card" method="get">
+    <div><label for="type">Type</label>
+      <select id="type" name="type"><option value="">All</option>
+        {% for value, label in choices %}<option value="{{ value }}" {% if filters.type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></div>
+    <div><label for="camera">Camera</label>
+      <select id="camera" name="camera"><option value="">All</option>
+        {% for c in cameras %}<option value="{{ c.pk }}" {% if filters.camera == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select></div>
+    <div><label for="date">Date</label><input id="date" type="date" name="date" value="{{ filters.date }}"></div>
+    <div style="flex:0"><button class="btn" type="submit">Filter</button></div>
+  </form>
+
+  {% if page.object_list %}
+  <section class="grid events">
+    {% for e in page.object_list %}
+    <article class="card event">
+      <img src="{% url 'event_media' e.pk 'screenshot' %}" alt="Screenshot of {{ e.get_event_type_display }}" loading="lazy">
+      <div class="body">
+        <span class="badge {{ e.event_type }}">{{ e.get_event_type_display }}</span>
+        {% if e.confidence %}<span class="pill">{% widthratio e.confidence 1 100 %}%</span>{% endif %}
+        <div class="meta">{{ e.time|date:"d M Y, H:i:s" }}{% if e.camera %} · {{ e.camera.name }}{% endif %}</div>
+        <div class="actions">
+          <button class="btn sm" type="button" data-play="{% url 'event_media' e.pk 'video' %}"
+                  data-title="{{ e.get_event_type_display }} · {{ e.time|date:'d M Y, H:i' }}">▶ Play</button>
+          <form method="post" action="{% url 'delete_event' e.pk %}" data-confirm="Delete this event and its files?">
+            {% csrf_token %}<button class="btn sm danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  <nav class="pager" aria-label="Pagination">
+    {% if page.has_previous %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.previous_page_number }}">← Previous</a>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.next_page_number }}">Next →</a>{% endif %}
+  </nav>
+  {% else %}
+  <p class="empty card">No events match your filters.</p>
+  {% endif %}
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box">
+    <div class="top"><strong id="modalTitle"></strong><button class="btn sm ghost" id="closeModal" type="button">✕ Close</button></div>
+    <video id="player" controls playsinline preload="metadata"></video>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'detection/js/confirm.js' %}"></script>
+<script src="{% static 'detection/js/events.js' %}"></script>
+{% endblock %}
